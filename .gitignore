@@ -1,0 +1,15 @@
+
+# Wireshark packet captures - keep private
+*.pcap
+*.pcapng
+
+# Temporary files
+*.tmp
+*.log
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# macOS system files
+.DS_Store
