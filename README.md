@@ -115,8 +115,11 @@ This exercise focused on using Wireshark display filters to identify and inspect
 | `icmp` | Displays ICMP traffic |
 | `ip.addr == 34.107.243.93` | Filters traffic involving a specific IP address |
 | `tcp.port == 443` | Displays TCP traffic involving port 443 |
-| `dns || quic` | Displays DNS or QUIC traffic |
 | `tcp && ip.addr == 34.107.243.93` | Displays TCP traffic involving the specified IP address |
+
+**Combined OR filter:**
+
+`dns || quic` — Displays DNS or QUIC traffic.
 
 **ICMP traffic generation:**
 
@@ -144,8 +147,6 @@ Detailed documentation: `03-wireshark-display-filters/analysis.md`
 8. ICMP packet analysis
 
 Screenshot files are available in `03-wireshark-display-filters/screenshots/`.
-
----
 
 ## Project Findings
 
