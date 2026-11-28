@@ -50,13 +50,14 @@ Screenshots showing DNS queries, responses and packet details.
 
 Screenshots demonstrating the use of display filters.
 
+
 ## 🔐 Security Considerations
 
 - Analyse only authorised network traffic.
 - Do not capture or publish other people's private communications.
 - Avoid sharing credentials, session tokens or sensitive information.
 
-  ### Security Recommendations
+### Security Recommendations
 
 - Use HTTPS to protect web communication.
 - Avoid transmitting sensitive information over unsecured networks.
