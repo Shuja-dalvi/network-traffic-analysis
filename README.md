@@ -38,12 +38,25 @@ The objective is to learn how network communication works, inspect packets, iden
 
 ## 📸 Screenshots
 
+
 ### 1. Basic Wi-Fi Packet Capture – QUIC Analysis
 
-- QUIC packet list
-- QUIC packet details
-- Protocol hierarchy
-- Full capture protocol hierarchy
+#### QUIC Packet List
+
+![QUIC Packet List](01-basic-wifi-packet-capture/screenshots/01-quic-packet-list.png)
+
+#### QUIC Packet Details
+
+![QUIC Packet Details](01-basic-wifi-packet-capture/screenshots/02-quic-packet-details.png)
+
+#### Protocol Hierarchy
+
+![Protocol Hierarchy](01-basic-wifi-packet-capture/screenshots/03-protocol-hierarchy.png)
+
+#### Full Capture Protocol Hierarchy
+
+![Full Capture Protocol Hierarchy](01-basic-wifi-packet-capture/screenshots/04-protocol-hierarchy-full-capture.png)
+
 
 ### 2. DNS Packet Analysis
 
