@@ -38,13 +38,31 @@ The objective is to learn how network communication works, inspect packets, iden
 
 ## 📸 Screenshots
 
-Screenshots of packet captures and analysis will be added here.
+### 1. Basic Wi-Fi Packet Capture
+
+Screenshots showing packet capture and protocol identification.
+
+### 2. DNS Packet Analysis
+
+Screenshots showing DNS queries, responses and packet details.
+
+### 3. Wireshark Display Filters
+
+Screenshots demonstrating the use of display filters.
 
 ## 🔐 Security Considerations
 
 - Analyse only authorised network traffic.
 - Do not capture or publish other people's private communications.
 - Avoid sharing credentials, session tokens or sensitive information.
+
+  ### Security Recommendations
+
+- Use HTTPS to protect web communication.
+- Avoid transmitting sensitive information over unsecured networks.
+- Monitor unusual network traffic patterns.
+- Use secure DNS configurations where appropriate.
+- Capture and analyse traffic only with proper authorisation.
 
 ## 📚 Learning Outcomes
 
