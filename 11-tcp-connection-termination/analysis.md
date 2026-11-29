@@ -1,124 +1,72 @@
-\# TCP Connection Termination Analysis
+# TCP Connection Termination Analysis
 
+## 1. Objective
 
+The objective of this practical exercise was to understand how TCP connections are terminated using FIN and ACK flags and analyse the termination process using Wireshark.
 
-\## 1. Objective
+## 2. Tools Used
 
+- Windows PowerShell 5.1
+- Wireshark
+- Npcap Loopback Adapter
+- .NET TCP Listener and TcpClient
 
+## 3. Experimental Setup
 
-To analyze how a TCP connection is terminated using Wireshark and understand the role of FIN and ACK flags during connection closure.
+A TCP server was created using PowerShell on the loopback IP address `127.0.0.1` and port `5001`.
 
+A TCP client connected to the server using the same IP address and port.
 
+Wireshark was used to capture and analyse the TCP packets.
 
-\## 2. Tools Used
-
-
-
-\- Wireshark
-
-\- Windows PowerShell
-
-\- TCP protocol
-
-
-
-\## 3. Traffic Generation
-
-
-
-The following command was used to generate TCP traffic:
-
-
-
-```powershell
-
-curl.exe https://example.com
-
-```
-
-
-
-The traffic was captured using Wireshark on the active network interface.
-
-
-
-\## 4. Wireshark Display Filter
-
-
-
-The following display filter was used to identify TCP FIN packets:
-
-
+**Wireshark Display Filter:**
 
 ```wireshark
-
-tcp.flags.fin == 1
-
+tcp.port == 5001
 ```
 
+## 4. TCP Connection Establishment
 
+Before termination, the TCP connection was established through the three-way handshake:
 
-The following filter was used to inspect the complete TCP conversation:
+1. SYN – The client initiated a TCP connection.
+2. SYN, ACK – The server acknowledged the request.
+3. ACK – The client acknowledged the server response.
 
+## 5. TCP Connection Termination
 
+TCP uses a graceful connection termination process involving FIN and ACK flags.
 
-```wireshark
+The captured four-way termination sequence was:
 
-tcp.stream eq 10
+| Packet | TCP Flag | Description |
+|---|---|---|
+| 1173 | FIN, ACK | Client initiated connection termination. |
+| 1174 | ACK | Server acknowledged the client's FIN. |
+| 1249 | FIN, ACK | Server initiated its connection termination. |
+| 1250 | ACK | Client acknowledged the server's FIN. |
 
-```
+This demonstrated the TCP four-way connection termination process.
 
+## 6. Observations
 
+- TCP uses FIN to initiate graceful connection termination.
+- ACK confirms the receipt of TCP segments.
+- Each endpoint independently closes its sending side.
+- TCP connection termination normally involves four segments.
+- A TCP RST packet indicates an abrupt connection reset rather than normal graceful termination.
 
-\## 5. Observed Packet Sequence
+## 7. Screenshots
 
+The following screenshots provide practical evidence of the experiment:
 
+1. `02-tcp-connection-termination-details.png`
+2. `03-tcp-four-way-termination.png`
 
-The following packet sequence was observed in TCP stream 10:
+## 8. Conclusion
 
+The practical experiment successfully demonstrated TCP connection termination using PowerShell and Wireshark.
 
+The four-way termination sequence was captured and analysed, showing how the client and server exchange FIN and ACK packets to close a TCP connection gracefully.
 
-1\. ACK
-
-2\. FIN, ACK
-
-3\. FIN, ACK
-
-4\. ACK
-
-
-
-The FIN flag indicates that a device is initiating the closure of its sending direction. The ACK flag acknowledges received TCP data or control information.
-
-
-
-\## 6. Analysis
-
-
-
-The captured packets demonstrate the TCP connection termination process.
-
-
-
-\- \*\*ACK:\*\* Acknowledges received TCP information.
-
-\- \*\*FIN:\*\* Indicates that a device wants to close its sending direction.
-
-\- \*\*FIN, ACK:\*\* Combines the FIN and ACK flags in one TCP segment.
-
-
-
-Both endpoints participate in closing the TCP connection. The observed FIN and ACK packets provide evidence of this termination process.
-
-
-
-\## 7. Conclusion
-
-
-
-Wireshark was used to inspect TCP connection termination and identify FIN and ACK flags.
-
-
-
-This exercise helped develop practical knowledge of TCP connection closure and packet-level network analysis.
-
+This exercise improved practical understanding of TCP connection management and packet-level network traffic analysis.
