@@ -1,116 +1,131 @@
-\# TCP Window Size Analysis
+# TCP Window Size Analysis
 
-
-
-\## 1. Objective
-
-
+## 1. Objective
 
 To analyze TCP Window Size using Wireshark and understand how TCP flow control manages the amount of data a receiver can accept.
 
+## 2. Tools Used
 
+- Wireshark
+- Windows 11
+- Windows PowerShell
+- Npcap
+- TCP protocol
 
-\## 2. Tools Used
+## 3. Traffic Generation
 
-
-
-\- Wireshark
-
-\- Windows PowerShell
-
-\- TCP protocol
-
-
-
-\## 3. Traffic Generation
-
-
-
-The following command was used to generate TCP traffic:
-
-
+The following PowerShell command was used to generate TCP traffic:
 
 ```powershell
-
-curl.exe https://example.com
-
+Test-NetConnection google.com -Port 443
 ```
 
+The network traffic was captured using Wireshark on the active Wi-Fi network interface.
 
+## 4. Wireshark Display Filters
 
-The network traffic was captured using Wireshark on the active network interface.
+The following display filters were used to identify and inspect TCP packets.
 
-
-
-\## 4. Wireshark Display Filter
-
-
-
-The following display filter was used to identify TCP packets:
-
-
+**TCP traffic:**
 
 ```wireshark
-
-tcp
-
+tcp.port == 443
 ```
 
+**TCP SYN packets:**
 
+```wireshark
+tcp.flags.syn == 1
+```
 
-\## 5. Observations
+**TCP stream analysis:**
 
+```wireshark
+tcp.stream eq 9
+```
 
+## 5. Observations
 
-Two TCP packets were inspected in Wireshark.
+TCP packets were inspected during the connection establishment and established communication phases.
 
+### 5.1 TCP Handshake Observations
 
+| Parameter | Client SYN | Server SYN-ACK |
+|---|---:|---:|
+| Source port | 58461 | 443 |
+| Destination port | 443 | 58461 |
+| TCP Window Value | 65535 | 65535 |
+| Window Scale | 8 | 8 |
+| Window Scale Multiplier | 256 | 256 |
+| MSS | 1440 bytes | 1275 bytes |
+| SACK Permitted | Yes | Yes |
+
+Both endpoints advertised a Window Scale factor of 8 during the TCP handshake.
+
+### 5.2 Established TCP Window Observations
 
 | Parameter | Packet 1 | Packet 2 |
-
 |---|---:|---:|
+| Advertised Window Value | 255 | 1052 |
+| Window Scale Multiplier | 256 | 256 |
+| Calculated Window Size | 65,280 bytes | 269,312 bytes |
 
-| Window Size Value | 255 | 253 |
+## 6. Analysis
 
-| Calculated Window Size | 255 bytes | 253 bytes |
+TCP Window Size is used for flow control. It indicates how much additional data the receiver is advertising that it can accept.
 
-| Window Size Scaling Factor | -1 | Not recorded |
+The Window Scale option allows TCP to advertise receive windows larger than the standard 16-bit window field permits.
 
+The Window Scale factor observed during the handshake was 8.
 
+The scaling multiplier is calculated as:
 
-\## 6. Analysis
+\[
+2^8 = 256
+\]
 
+### 6.1 Window Size Calculation
 
+For the first established TCP packet:
 
-TCP Window Size is used for flow control. It indicates how much data the receiver is advertising that it can accept.
+\[
+255 \times 256 = 65,280\text{ bytes}
+\]
 
+For the second established TCP packet:
 
+\[
+1052 \times 256 = 269,312\text{ bytes}
+\]
 
-The following observations were made:
+The advertised receive window increased from 65,280 bytes to 269,312 bytes.
 
+This demonstrates that the advertised receive window can change during TCP communication depending on the receiver's available buffer space.
 
+**Important:** The Window Scale multiplier is not applied to the window values in SYN and SYN-ACK packets. It applies to subsequent window advertisements after window scaling has been negotiated.
 
-\- The first packet advertised a window size of 255 bytes.
+## 7. TCP Flow Control Importance
 
-\- The second packet advertised a window size of 253 bytes.
+TCP flow control helps prevent a sender from overwhelming the receiver with more data than it can handle.
 
-\- The calculated window size changed between the two observed packets.
+- A larger receive window allows more unacknowledged data to be transmitted.
+- A smaller receive window limits the amount of data the sender can transmit.
+- A zero window indicates that the receiver is temporarily unable to accept additional data.
 
-\- Wireshark displayed a Window Size Scaling Factor of -1 for the first inspected packet.
+Understanding TCP Window Size helps network administrators investigate communication efficiency and receiver-side flow control.
 
+## 8. Screenshots
 
+The following screenshots demonstrate the practical analysis:
 
-The advertised window can change as the receiver's available buffer space changes. Window scaling can also affect the effective window size when negotiated during the TCP connection setup.
+1. TCP window size packet 1.
+2. TCP window size packet 2.
+3. TCP window size details and calculated receive window.
 
+## 9. Conclusion
 
+Wireshark was used to inspect TCP Window Size and understand its role in TCP flow control.
 
-\## 7. Conclusion
+This practical exercise demonstrated how TCP packets advertise receive window values, how window scaling works, and how the effective receive window can change during an established TCP connection.
 
-
-
-Wireshark was used to inspect TCP Window Size and understand its role in TCP Flow Control.
-
-
-
-This practical exercise demonstrated how TCP packets advertise receive window values and how these values can vary between packets.
-
+It improved my understanding of TCP flow control, receive window advertisements, and Wireshark-based network traffic analysis.
