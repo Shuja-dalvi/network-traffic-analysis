@@ -1,10 +1,10 @@
-﻿# Lab 26 â€“ Advanced Nmap Scanning Techniques
+﻿# Lab 26 - Advanced Nmap Scanning Techniques
 
 ## Overview
 
 This project explores advanced Nmap scanning techniques in a controlled local testing environment. The purpose is to understand how different scan types work, how Nmap identifies services and operating systems, and how timing options and scripts affect network assessment.
 
-**Experiments 1-9 completed. Experiment 10 pending.**
+**Experiments 1-10 completed.**
 
 ## Objectives
 
@@ -36,17 +36,16 @@ This project explores advanced Nmap scanning techniques in a controlled local te
 
 ```text
 26-advanced-nmap-scanning/
-â”‚
-â”œâ”€â”€ captures/
-â”‚
-â”œâ”€â”€ screenshots/
-â”‚
-â””â”€â”€ README.md
+|
+|-- captures/
+|
+|-- screenshots/
+|
+\-- README.md
 ```
 
-**Experiments 1-9 completed. Experiment 10 pending.**
 
-### Experiment 1 â€“ SYN Scan vs TCP Connect Scan
+### Experiment 1 - SYN Scan vs TCP Connect Scan
 
 **Objective:** Compare TCP SYN scanning with TCP Connect scanning.
 
@@ -71,7 +70,7 @@ nmap -sT -Pn -p 5050 127.0.0.1
 - `screenshots/01-syn-scan-packets.png`
 - `screenshots/02-tcp-connect-packets.png`
 
-### Experiment 2 â€“ FIN, NULL and XMAS Scans
+### Experiment 2 - FIN, NULL and XMAS Scans
 
 **Objective:** Understand TCP scans that use unusual flag combinations.
 
@@ -100,7 +99,7 @@ nmap -sX -Pn -p 5050 127.0.0.1
 - `screenshots/04-null-scan-packets.png`
 - `screenshots/05-xmas-scan-packets.png`
 
-### Experiment 3 â€“ TCP ACK Scan
+### Experiment 3 - TCP ACK Scan
 
 **Objective:** Understand how an ACK scan helps investigate packet filtering.
 
@@ -122,7 +121,7 @@ nmap -sA -Pn -p 5050 127.0.0.1
 - `captures/06-ack-scan-capture.pcapng`
 - `screenshots/06-ack-scan-packets.png`
 
-### Experiment 4 â€“ Service and Version Detection
+### Experiment 4 - Service and Version Detection
 
 **Objective:** Identify services and attempt to determine their versions.
 
@@ -148,7 +147,7 @@ nmap -sV --version-intensity 9 -Pn -p 5050 127.0.0.1
 - `screenshots/07-service-version-default.png`
 - `screenshots/08-service-version-intensity9.png`
 
-### Experiment 5 â€“ Operating System Detection
+### Experiment 5 - Operating System Detection
 
 **Objective:** Identify the target operating system using Nmap OS detection.
 
@@ -161,7 +160,7 @@ nmap -O -Pn 127.0.0.1
 **Observations:**
 
 - Nmap identified the operating system as Microsoft Windows 11.
-- The reported OS details were an estimate covering Windows 11 24H2â€“25H2.
+- The reported OS details were an estimate covering Windows 11 24H2-25H2.
 - The network distance was reported as zero hops.
 - OS detection uses TCP/IP stack fingerprinting.
 - The detected OS should be treated as an estimate rather than exact proof of the installed build.
@@ -171,7 +170,7 @@ nmap -O -Pn 127.0.0.1
 - `09-os-detection.txt`
 - `screenshots/09-os-detection-result.png`
 
-### Experiment 6 â€“ Aggressive Scan
+### Experiment 6 - Aggressive Scan
 
 **Objective:** Explore Nmap's aggressive scan option and the information it can collect.
 
@@ -201,7 +200,7 @@ The `-A` option enables several advanced detection features, including OS detect
 - `10-aggressive-scan.txt`
 - `screenshots/10-aggressive-scan-result.png`
 
-### Experiment 7 â€“ Timing and Performance
+### Experiment 7 - Timing and Performance
 
 **Objective:** Compare Nmap timing templates and understand how scan timing affects scanning performance.
 
@@ -230,9 +229,9 @@ nmap -T4 -Pn -p 135,445,5050,7070 127.0.0.1 -oN .\13-timing-T4.txt
 
 | Scan | Timing Template | Observed Duration |
 |---|---|---|
-| First scan | T2 â€“ Polite | 3.33 seconds |
-| Second scan | T3 â€“ Normal | 1.83 seconds |
-| Third scan | T4 â€“ Aggressive | 1.89 seconds |
+| First scan | T2 - Polite | 3.33 seconds |
+| Second scan | T3 - Normal | 1.83 seconds |
+| Third scan | T4 - Aggressive | 1.89 seconds |
 
 **Observations:**
 
@@ -256,21 +255,20 @@ Nmap timing templates control how quickly Nmap sends probes and waits for respon
 - `screenshots/12-timing-T3.png`
 - `screenshots/13-timing-T4.png`
 
-**Experiments 1-9 completed. Experiment 10 pending.**
 
 8. NSE Script Scanning
 9. Scan Output and Reporting
 10. Combined Network Assessment
 
 
-## Experiment 8 â€“ NSE Script Scanning
+## Experiment 8 - NSE Script Scanning
 
 ### Objective
 Use selected Nmap Scripting Engine (NSE) scripts to gather additional information about services running on the local system.
 
 All tests were performed against `127.0.0.1` in a controlled local environment.
 
-### Test 1 â€“ SMB Security Detection
+### Test 1 - SMB Security Detection
 
 **Command:**
 ```powershell
@@ -292,7 +290,7 @@ The `smb2-security-mode` NSE script identified the SMB 3.1.1 security configurat
 - `14-smb-security-scan.txt`
 - `screenshots/14-smb-security-scan.png`
 
-### Test 2 â€“ TLS Certificate Detection
+### Test 2 - TLS Certificate Detection
 
 **Command:**
 ```powershell
@@ -320,7 +318,7 @@ The certificate subject and issuer were identical, indicating a self-issued cert
 - `15-ssl-cert-scan.txt`
 - `screenshots/15-ssl-cert-scan.png`
 
-### Test 3 â€“ Banner Detection
+### Test 3 - Banner Detection
 
 **Command:**
 ```powershell
@@ -344,7 +342,7 @@ Nmap still identified the port as open, but the uncertain service label does not
 - `16-banner-scan.txt`
 - `screenshots/16-banner-scan.png`
 
-### Experiment 8 â€“ Key Learnings
+### Experiment 8 - Key Learnings
 
 - NSE scripts extend Nmap's capabilities beyond basic port scanning.
 - SMB security scripts can identify SMB message-signing configurations.
@@ -424,6 +422,74 @@ nmap -sT -Pn -p 5051 10.59.66.201
 
 **Experiment Status: Completed.**
 
+## Experiment 10 – Combined Network Assessment
+
+### Objective
+
+To perform a combined Nmap assessment against the local Windows machine using TCP connect scanning, service/version detection, OS detection and port-state reasoning.
+
+### Lab Environment
+
+- Operating System: Windows 11
+- Scanning Tool: Nmap 7.993
+- Target: 127.0.0.1 (localhost)
+- Scan Type: TCP Connect Scan
+- Scope: 11 selected TCP ports
+
+```powershell
+nmap -sT -sV -O -Pn --reason -p 135,139,445,902,912,2179,3389,5040,7070,7680,16992 127.0.0.1
+```
+### Findings
+
+The scan identified 10 open TCP ports and 1 closed TCP port.
+
+| Port | State | Service |
+|---|---|---|
+| 135/tcp | Open | Microsoft Windows RPC |
+| 139/tcp | Closed | NetBIOS Session Service |
+| 445/tcp | Open | Microsoft-DS (tentative) |
+| 902/tcp | Open | VMware Authentication Daemon 1.10 |
+| 912/tcp | Open | VMware Authentication Daemon 1.0 |
+| 2179/tcp | Open | vmrdp (tentative) |
+| 3389/tcp | Open | Microsoft Terminal Services |
+| 5040/tcp | Open | Unknown |
+| 7070/tcp | Open | realserver (tentative) |
+| 7680/tcp | Open | pando-pub (tentative) |
+| 16992/tcp | Open | amt-soap-http (tentative) |
+
+### Analysis
+
+- Nmap identified 10 open ports and 1 closed port.
+- Ports 902 and 912 were identified as VMware Authentication Daemon services.
+- Port 3389 was identified as Microsoft Terminal Services.
+- Some service identifications were uncertain and require further validation.
+- Nmap identified Windows through service information but did not produce an exact OS fingerprint match.
+- The `--reason` option provided the reason for each port state.
+
+### Key Learnings
+
+- Combining Nmap options provides a broader view of the target's exposed services.
+- TCP Connect scanning establishes a full TCP connection.
+- Service detection attempts to identify applications and versions.
+- OS detection uses TCP/IP fingerprinting.
+- Open ports do not automatically indicate vulnerabilities.
+- Services should be reviewed and protected according to their intended use.
+
+### Limitations
+
+- The scan targeted localhost only.
+- Only 11 selected TCP ports were examined.
+- No vulnerability exploitation was performed.
+- Some service identifications were tentative.
+- Nmap did not determine an exact operating system fingerprint.
+
+### Evidence
+
+- `20-combined-network-assessment.txt`
+- `screenshots/20-combined-network-assessment.png`
+
+**Experiment Status:** Completed.
+
 ## Tools Used
 
 - Nmap 7.993
@@ -433,16 +499,15 @@ nmap -sT -Pn -p 5051 10.59.66.201
 
 ## Ethical Considerations
 
-**Experiments 1-9 completed. Experiment 10 pending.**
+- Scanning was performed against the local machine (127.0.0.1).
+- The assessment was conducted in a controlled learning environment.
+- No external systems were scanned without authorization.
+- No exploitation, disruption, or unauthorized access was attempted.
 
 ## Project Status
 
-**Experiments 1-9 completed. Experiment 10 pending.**
+**Experiments 1-10 completed.**
 
 ## Author
 
 Cybersecurity Learning and Practical Network Scanning Project
-
-
-
-
