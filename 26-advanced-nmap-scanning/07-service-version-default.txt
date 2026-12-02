@@ -1,0 +1,9 @@
+# Nmap 7.993 scan initiated Wed Dec  2 20:38:40 2026 as: "C:\\Program Files (x86)\\Nmap\\nmap.exe" -sV -Pn -p 5050 -oN .\\07-service-version-default.txt 127.0.0.1
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.0010s latency).
+
+PORT     STATE SERVICE VERSION
+5050/tcp open  mmcc?
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Wed Dec  2 20:38:54 2026 -- 1 IP address (1 host up) scanned in 14.08 seconds
