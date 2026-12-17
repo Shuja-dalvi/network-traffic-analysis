@@ -1,4 +1,4 @@
-# Network Traffic Analysis
+﻿# Network Traffic Analysis
 
 ## Project Overview
 
@@ -27,7 +27,7 @@ The purpose of this project is to develop practical knowledge of network protoco
 
 ## Practical Activities
 
-### 1. Basic Wi-Fi Packet Capture – QUIC Analysis
+### 1. Basic Wi-Fi Packet Capture â€“ QUIC Analysis
 
 This exercise focused on capturing Wi-Fi network traffic and examining QUIC packets using Wireshark.
 
@@ -119,7 +119,7 @@ This exercise focused on using Wireshark display filters to identify and inspect
 
 **Combined OR filter:**
 
-`dns || quic` — Displays DNS or QUIC traffic.
+`dns || quic` â€” Displays DNS or QUIC traffic.
 
 **ICMP traffic generation:**
 
@@ -153,4 +153,46 @@ Screenshot files are available in `03-wireshark-display-filters/screenshots/`.
 Through these practical exercises, the following concepts were explored:
 
 - Network packets can be captured and inspected using Wireshark.
-- Different protocols can be identified through packet
+- Different protocols can be identified through packet headers and protocol fields.
+- DNS queries and responses help explain name resolution.
+- TCP analysis reveals connection establishment, communication, and termination.
+- UDP and QUIC traffic provide insight into connectionless and modern transport protocols.
+- Display filters make targeted traffic investigation more efficient.
+- SMB configuration and Intel AMT service exposure can be examined using Nmap.
+
+---
+
+## Lab 27 – SMB and Intel AMT Security Assessment
+
+This assessment examined local SMB configuration and Intel Active Management Technology (AMT) service exposure using Nmap and Windows configuration evidence.
+
+**Activities performed:**
+
+- Examined SMB1 and SMB2 protocol configuration.
+- Investigated SMB signing settings and negotiated security information.
+- Reviewed SMB encryption configuration and an active local SMB session.
+- Performed SMB service detection and protocol enumeration.
+- Examined available SMB share and user enumeration results.
+- Identified Intel AMT-related services and inspected their exposed ports.
+- Reviewed Windows version and installed hotfix evidence.
+
+**Key observations:**
+
+- SMB1 was disabled and SMB2 was enabled.
+- SMB2 dialect 3.1.1 was identified.
+- SMB signing configuration evidence and Nmap's negotiated security result require further reconciliation.
+- SMB encryption was not enabled in the examined configuration and session evidence.
+- Intel AMT-related services were detected on TCP ports 623 and 16992.
+- UDP port 623 was reported closed.
+- The assessment did not establish successful exploitation or unauthorized access.
+
+**Tools:** Nmap 7.993, Windows PowerShell.
+
+**Project folder:** `27-nmap-vulnerability-detection/`
+
+Detailed documentation: `27-nmap-vulnerability-detection/analysis.md`
+
+Evidence files: `27-nmap-vulnerability-detection/scans/`
+
+**Scope:** Local educational security assessment. Findings should not be interpreted as proof of remote exploitability or a complete security audit.
+
