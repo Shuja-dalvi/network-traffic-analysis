@@ -1,0 +1,30 @@
+﻿# IPv6 Address Configuration and Scope Analysis
+
+System: Windows
+Command: Get-NetIPAddress -AddressFamily IPv6
+
+## Active Wi-Fi 2 Interface
+
+| Address | Prefix Length | Classification |
+|---|---:|---|
+| fe80::797e:53f6:1606:10af%29 | 64 | Link-local unicast |
+| 2401:4900:657e:d24e:e133:c58d:c6a7:325e | 128 | Global unicast |
+| 2401:4900:657e:d24e:4f13:eb81:10c6:55f4 | 64 | Global unicast |
+
+## Other Interfaces
+
+VMware virtual adapters, Ethernet adapters, the Hyper-V Default Switch, OpenVPN and other local interfaces displayed link-local IPv6 addresses.
+
+The loopback interface displayed ::1/128.
+
+## Findings
+
+- The active Wi-Fi interface has both link-local and global unicast IPv6 addresses.
+- Link-local addresses use the fe80::/10 address range.
+- The ::1 address is the IPv6 loopback address.
+- Multiple virtual and physical interfaces have IPv6 link-local configuration.
+- Windows interface scope identifiers (for example, %29) identify the local interface and are not part of the IPv6 address.
+
+## Limitations
+
+This is a snapshot of local interface configuration. It does not independently establish that every configured address is reachable or that the network's IPv6 routing and security policies are correct.

@@ -1,0 +1,19 @@
+﻿# DHCPv6 Traffic Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Display Filter
+dhcpv6
+
+## Result
+No packets matched the DHCPv6 display filter.
+
+## Finding
+No DHCPv6 messages were observed in this 30-second capture.
+
+## Security Interpretation
+The capture does not provide evidence of DHCPv6 message exchanges during the observation period.
+
+## Limitations
+The absence of DHCPv6 packets in this capture does not establish that DHCPv6 is disabled. The Windows DHCP interface setting alone does not identify which address configuration mechanism was used.

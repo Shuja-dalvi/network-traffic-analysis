@@ -1,0 +1,53 @@
+﻿# IPv6 DNS Traffic Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Capture duration: 30 seconds
+Total captured packets: 894
+DNS packets: 10
+
+## DNS Statistics
+
+| Metric | Result |
+|---|---:|
+| DNS queries | 5 |
+| DNS responses | 5 |
+| Total DNS packets | 10 |
+| NOERROR responses | 10 |
+| Unsolicited responses | 0 |
+| Retransmissions | 0 |
+| Average response time | 483.08 ms |
+| Minimum response time | 44.031898 ms |
+| Maximum response time | 742.376404 ms |
+
+## Query Types
+
+| Query Type | Count |
+|---|---:|
+| A | 4 |
+| AAAA | 4 |
+| HTTPS | 2 |
+
+## Observed DNS Names
+
+- p2p-bom2.discovery.steamserver.net
+- images.openai.com
+- example.com
+
+## Verified AAAA Answers
+
+example.com:
+2606:4700:83b5:72db:f23b:61f:ef6b:ff98
+
+images.openai.com:
+2606:4700:83b2:68e1:fe3b:66a:cc0:423b
+
+## Findings
+
+- Five DNS queries and five corresponding responses were observed.
+- All ten DNS packets had NOERROR response status in the protocol statistics.
+- No unsolicited DNS responses or retransmissions were reported by the DNS statistics.
+- IPv6 DNS traffic was successfully observed using the configured IPv6 resolver.
+
+## Limitations
+
+This is a short passive capture. It does not establish the security of the DNS resolver or independently validate DNSSEC.

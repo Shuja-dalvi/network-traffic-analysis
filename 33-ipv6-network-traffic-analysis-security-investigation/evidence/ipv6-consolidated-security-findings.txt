@@ -1,0 +1,69 @@
+﻿# IPv6 Security Investigation - Consolidated Findings
+
+Project: Lab 33 - IPv6 Network Traffic Analysis and Security Investigation
+Capture scope: Authorized local network traffic
+Primary capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## 1. IPv6 Traffic Overview
+
+- Primary DNS investigation capture: 894 packets.
+- IPv6 source and destination addresses were examined.
+- Observed base IPv6 Next Header values included TCP, UDP and ICMPv6.
+- Hop Limit values ranged from 50 to 255.
+
+## 2. Neighbor Discovery
+
+- Neighbor Solicitation and Neighbor Advertisement messages were observed.
+- Two NS and two NA messages were identified in the DNS capture.
+- Neighbor Discovery activity was also examined in a separate focused ICMPv6 capture.
+
+## 3. DNS Investigation
+
+- Five DNS queries and five corresponding responses were identified.
+- Query types included A, AAAA and HTTPS.
+- All ten DNS packets reported NOERROR.
+- No unsolicited responses or retransmissions were identified in the analyzed DNS transactions.
+
+## 4. IPv6 Configuration
+
+- Router Discovery was enabled on the Wi-Fi 2 interface.
+- Router Advertisement and Router Solicitation messages were not observed in the analyzed DNS capture.
+- DHCPv6 packets were not observed in the analyzed capture.
+- These observations do not establish that those protocols are disabled on the network.
+
+## 5. Protocol and Header Checks
+
+- No IPv6 Fragment Header packets were identified.
+- No Hop-by-Hop Options, Routing Header or Destination Options packets were identified.
+- No IPv6 multicast destination traffic was identified.
+- No ICMPv6 error messages were identified in the analyzed DNS capture.
+
+## 6. Wireshark Expert Information
+
+- 18 warnings were reported.
+- TCP sequence and acknowledgement warnings were observed.
+- QUIC decryption was unavailable because session secrets were not available.
+- One TCP connection reset was reported.
+- These observations were not independently established as security incidents.
+
+## 7. Security Assessment
+
+The investigation identified normal IPv6 communication, DNS exchanges and Neighbor Discovery activity. It also documented protocol-analysis warnings and areas where additional observation would be needed.
+
+No confirmed IPv6 attack, successful exploitation or malicious Neighbor Discovery activity was established by the collected evidence.
+
+## 8. Limitations
+
+- Analysis was passive and limited to authorized local captures.
+- Capture durations were limited and do not represent all network activity.
+- QUIC application data could not be decrypted.
+- No controlled attack simulation was performed.
+- No network-wide security or configuration audit was performed.
+- Absence of a packet type in a capture does not prove that the corresponding protocol is disabled.
+
+## 9. Conclusion
+
+The lab demonstrates practical IPv6 packet inspection, address and Hop Limit analysis, ICMPv6 Neighbor Discovery examination, DNS investigation, protocol-header checks and interpretation of Wireshark diagnostic information.
+
+All findings are limited to the packets and interface configuration actually examined.

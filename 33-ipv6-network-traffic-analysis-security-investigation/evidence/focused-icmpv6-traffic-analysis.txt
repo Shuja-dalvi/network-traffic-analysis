@@ -1,0 +1,27 @@
+﻿# Focused ICMPv6 Traffic Analysis
+
+Capture: icmpv6-unfiltered-capture.pcapng
+Capture duration: 30 seconds
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Observed ICMPv6 Types
+
+| Type | Message | Packet Count |
+|---:|---|---:|
+| 128 | Echo Request | 10 |
+| 129 | Echo Reply | 10 |
+| 135 | Neighbor Solicitation | 2 |
+| 136 | Neighbor Advertisement | 2 |
+| | Total | 24 |
+
+## Findings
+
+- Ten Echo Requests and ten Echo Replies were observed.
+- Two Neighbor Solicitations and two Neighbor Advertisements were observed.
+- Echo traffic was exchanged between the local IPv6 device and the configured IPv6 DNS resolver.
+- Neighbor Discovery messages were also present.
+- The observed traffic demonstrates successful ICMPv6 communication during the capture.
+
+## Limitations
+
+This is a short passive capture. It does not establish the absence of ICMPv6 attacks or other network security issues.

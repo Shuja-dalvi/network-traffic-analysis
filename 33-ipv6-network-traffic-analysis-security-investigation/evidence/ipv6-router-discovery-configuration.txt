@@ -1,0 +1,30 @@
+﻿# IPv6 Router Discovery Configuration
+
+Interface: Wi-Fi 2
+Interface Index: 29
+Connection State: Connected
+
+## Observed Configuration
+
+| Setting | Value |
+|---|---|
+| DHCP | Enabled |
+| Router Discovery | Enabled |
+| Advertising | Disabled |
+| Forwarding | Disabled |
+
+## Findings
+
+- The Wi-Fi 2 interface was connected during configuration inspection.
+- IPv6 Router Discovery was enabled.
+- Router Advertisement functionality was not enabled as an advertising-router setting on this interface.
+- IPv6 forwarding was disabled.
+- No Router Solicitation or Router Advertisement packets were observed in the analyzed 30-second DNS capture.
+
+## Security Interpretation
+
+The observed settings are consistent with a host interface using IPv6 Router Discovery rather than acting as an IPv6 router.
+
+## Limitations
+
+The interface configuration is a point-in-time snapshot. The absence of Router Advertisement packets in one short capture does not establish that Router Advertisements are unavailable elsewhere on the network.

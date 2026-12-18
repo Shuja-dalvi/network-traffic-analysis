@@ -1,0 +1,37 @@
+﻿# IPv6 Hop Limit Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Observed Hop Limit Distribution
+
+Total IPv6 packets analyzed: 894
+
+| Hop Limit | Packet Count |
+|---:|---:|
+| 57 | 565 |
+| 63 | 261 |
+| 58 | 21 |
+| 64 | 20 |
+| 59 | 15 |
+| 255 | 4 |
+| 50 | 4 |
+| 117 | 1 |
+| 121 | 1 |
+| 115 | 1 |
+| 113 | 1 |
+
+## Findings
+
+- Hop limits 57 and 63 were the most frequently observed values.
+- The capture contained a range of hop-limit values.
+- IPv6 routers decrement the Hop Limit when forwarding packets.
+- The observed values alone do not identify the original sender's configured Hop Limit or the exact number of network hops.
+
+## Security Interpretation
+
+Hop Limit analysis can help characterize IPv6 traffic and identify unusual patterns. No security incident can be concluded from this distribution alone.
+
+## Limitations
+
+This analysis covers only the IPv6 packets in the 30-second capture. The original Hop Limit values and complete network paths were not independently established.

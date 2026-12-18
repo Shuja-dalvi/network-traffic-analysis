@@ -1,0 +1,16 @@
+﻿# IPv6 Fragmentation Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Filter
+ipv6.fraghdr
+
+## Result
+No packets matched the IPv6 Fragment Header display filter.
+
+## Finding
+No IPv6 Fragment Header packets were observed in this 30-second capture.
+
+## Limitation
+This finding applies only to the analyzed capture. It does not establish that IPv6 fragmentation never occurs on the network.

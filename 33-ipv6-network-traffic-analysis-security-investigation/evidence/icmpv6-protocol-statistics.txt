@@ -1,0 +1,29 @@
+﻿# ICMPv6 Protocol Statistics
+
+Capture: ipv6-dns-capture.pcapng
+
+## Observed ICMPv6 Types
+
+| Type | Message | Packet Count |
+|---:|---|---:|
+| 135 | Neighbor Solicitation | 2 |
+| 136 | Neighbor Advertisement | 2 |
+| | Total | 4 |
+
+## Findings
+
+- Four ICMPv6 packets were observed.
+- Two Neighbor Solicitation messages were captured.
+- Two Neighbor Advertisement messages were captured.
+- Both Neighbor Discovery request-response pairs were observed.
+- No Echo Request or Echo Reply packets appeared in this capture.
+- No Router Solicitation or Router Advertisement packets appeared in this capture.
+- No ICMPv6 error messages from Types 1–4 were observed.
+
+## Capture Separation
+
+The separate focused ICMPv6 capture contains Echo Request and Echo Reply traffic. Those packets are not included in these statistics.
+
+## Limitations
+
+These results describe only ipv6-dns-capture.pcapng and do not represent all ICMPv6 activity on the network.

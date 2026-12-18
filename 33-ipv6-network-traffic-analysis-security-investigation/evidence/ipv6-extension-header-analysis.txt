@@ -1,0 +1,28 @@
+﻿# IPv6 Extension Header Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Total captured frames: 894
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Extension Header Categories Checked
+
+| Extension Header | TShark Filter | Result |
+|---|---|---|
+| Hop-by-Hop Options | ipv6.hopopts | Not observed |
+| Routing Header | ipv6.routing | Not observed |
+| Fragment Header | ipv6.fraghdr | Not observed |
+| Destination Options | ipv6.dstopts | Not observed |
+
+## Findings
+
+- No matching packets were identified for the four extension-header categories checked.
+- The separate fragmentation check also returned no matching Fragment Header packets.
+- The observed base IPv6 Next Header distribution consisted of TCP, UDP and ICMPv6.
+
+## Security Interpretation
+
+No use of the checked IPv6 extension-header categories was identified in this capture. This is not evidence that the network is free from IPv6 extension-header-related risks.
+
+## Limitations
+
+The result applies only to the analyzed 30-second capture and the extension-header fields checked. It does not cover every possible IPv6 extension header or prove that these headers are disabled on the network.

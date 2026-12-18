@@ -1,0 +1,47 @@
+﻿# Wireshark Expert Information Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Warning Summary
+
+Total warnings: 18
+
+| Protocol | Warning | Count |
+|---|---|---:|
+| TCP | D-SACK Sequence | 4 |
+| QUIC | Decryption context unavailable | 13 |
+| TCP | Connection reset (RST) | 1 |
+
+## Notes
+
+Total notes: 431
+
+- TCP packet length exceeds MSS: 180
+- TCP partial acknowledgement: 226
+- TCP duplicate ACK: 3
+- Suspected TCP spurious retransmission: 1
+- Suspected TCP retransmission: 1
+- Ambiguous ACK: 1
+- TCP connection closing events: 6
+- QUIC padding observations: 3
+- QUIC reused stream offset observations: 10
+
+## Additional Events
+
+- Six TLS legacy_version notes.
+- Three TCP connection establishment requests on server port 53.
+- Three TCP connection establishment acknowledgements on server port 53.
+- Six TCP connection finish events.
+
+## Findings
+
+- Wireshark reported TCP sequence and acknowledgement warnings.
+- QUIC decryption could not be performed because session secrets were unavailable.
+- One TCP connection reset was observed.
+- TCP and QUIC sequence-related diagnostic notes were present.
+- These findings do not independently establish malicious traffic or IPv6 exploitation.
+
+## Limitations
+
+Expert Information is a diagnostic aid. Warnings and notes require packet-level context before being classified as security incidents. QUIC decryption was unavailable, limiting application-level inspection.

@@ -1,0 +1,33 @@
+﻿# IPv6 ICMPv6 Error Message Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Display Filter
+
+icmpv6.type == 1 || icmpv6.type == 2 || icmpv6.type == 3 || icmpv6.type == 4
+
+## Results
+
+No packets matched the filter.
+
+## Message Types Checked
+
+| Type | ICMPv6 Message |
+|---:|---|
+| 1 | Destination Unreachable |
+| 2 | Packet Too Big |
+| 3 | Time Exceeded |
+| 4 | Parameter Problem |
+
+## Findings
+
+No ICMPv6 error messages from the four checked categories were observed in this capture.
+
+## Security Interpretation
+
+No evidence of these specific IPv6 error conditions was identified during the capture period.
+
+## Limitations
+
+This was a passive, short-duration capture. The result does not establish that the network is free from routing errors, MTU issues, or other IPv6 problems.

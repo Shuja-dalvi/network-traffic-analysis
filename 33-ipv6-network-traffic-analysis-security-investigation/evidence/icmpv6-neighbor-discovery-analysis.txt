@@ -1,0 +1,27 @@
+﻿# IPv6 ICMPv6 Neighbor Discovery Evidence
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## Observed packets
+
+| Frame | ICMPv6 Type | Message | Source | Destination |
+|---|---:|---|---|---|
+| 191 | 135 | Neighbor Solicitation | 2401:4900:657e:d24e:e133:c58d:c6a7:325e | 2401:4900:657e:d24e::92 |
+| 192 | 136 | Neighbor Advertisement | 2401:4900:657e:d24e::92 | 2401:4900:657e:d24e:e133:c58d:c6a7:325e |
+| 198 | 135 | Neighbor Solicitation | fe80::9009:4fff:fe30:5a9a | 2401:4900:657e:d24e:e133:c58d:c6a7:325e |
+| 199 | 136 | Neighbor Advertisement | 2401:4900:657e:d24e:e133:c58d:c6a7:325e | fe80::9009:4fff:fe30:5a9a |
+
+## Findings
+
+- Two Neighbor Solicitation messages (Type 135).
+- Two Neighbor Advertisement messages (Type 136).
+- Both request-response pairs were observed.
+- The resolver's advertisement showed router and solicited flags.
+- The local device's advertisement showed solicited and override flags.
+- No Router Solicitation or Router Advertisement messages were observed in this capture.
+- No malicious Neighbor Discovery activity was established.
+
+## Limitations
+
+This is a passive observation of one 30-second capture. The absence of Router Advertisement messages does not establish that router advertisements are disabled or absent from the network.

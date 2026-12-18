@@ -1,0 +1,20 @@
+﻿# IPv6 Multicast Traffic Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Analysis tool: Wireshark / TShark 4.6.10
+
+## IPv6 Multicast Address Range
+IPv6 multicast addresses use the ff00::/8 prefix.
+
+## Analysis
+- Display filter: ipv6.dst[0] & 0xf0 == 0xff
+- Additional verification: IPv6 destination addresses beginning with ff
+
+## Result
+No matching IPv6 multicast destination packets were observed.
+
+## Finding
+No IPv6 multicast destination traffic was identified in this 30-second capture.
+
+## Limitations
+This result applies only to the analyzed capture. It does not establish that multicast is disabled or unavailable on the network.

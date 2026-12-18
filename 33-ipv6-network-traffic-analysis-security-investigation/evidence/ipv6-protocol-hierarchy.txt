@@ -1,0 +1,37 @@
+﻿# IPv6 Protocol Hierarchy Statistics
+
+Capture: ipv6-dns-capture.pcapng
+Total frames: 894
+Total bytes: 858859
+
+## Encapsulation
+
+| Category | Frames |
+|---|---:|
+| Ethernet | 894 |
+| IPv6 inside VLAN | 604 |
+| Direct IPv6 under Ethernet | 290 |
+
+## Protocol Distribution
+
+| Protocol | Frames |
+|---|---:|
+| TCP | 780 |
+| UDP | 110 |
+| ICMPv6 | 4 |
+| DNS over TCP and UDP | 10 |
+| TLS | 240 |
+| QUIC | 93 |
+
+## Findings
+
+- All 894 captured frames were Ethernet frames carrying IPv6 traffic.
+- 604 frames were decoded under VLAN encapsulation.
+- 290 frames contained IPv6 directly under Ethernet.
+- TCP was the dominant transport protocol.
+- UDP and ICMPv6 traffic were also observed.
+- DNS, TLS and QUIC protocols were identified.
+
+## Limitations
+
+Protocol hierarchy counts represent decoded protocol appearances and can include nested protocol layers. They should not all be summed as independent packets.

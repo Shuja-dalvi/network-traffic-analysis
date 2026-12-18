@@ -1,0 +1,25 @@
+﻿# IPv6 Next Header Analysis
+
+Capture: ipv6-dns-capture.pcapng
+Total IPv6 packets: 894
+
+## Observed Next Header Values
+
+| Decimal Value | Protocol | Packet Count |
+|---:|---|---:|
+| 6 | TCP | 780 |
+| 17 | UDP | 110 |
+| 58 | ICMPv6 | 4 |
+| | Total | 894 |
+
+## Findings
+
+- TCP represented the largest share of observed traffic.
+- UDP traffic was also present.
+- Four ICMPv6 packets were identified and examined separately.
+- No other base IPv6 Next Header values were observed in this capture.
+- No IPv6 Fragment Header packets were identified.
+
+## Limitation
+
+This distribution describes the decoded base IPv6 Next Header field. It does not independently rule out every possible IPv6 extension-header chain.
