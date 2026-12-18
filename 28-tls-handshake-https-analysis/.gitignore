@@ -1,0 +1,3 @@
+﻿# Keep personal packet captures out of GitHub
+evidence/*.pcap
+evidence/*.pcapng
