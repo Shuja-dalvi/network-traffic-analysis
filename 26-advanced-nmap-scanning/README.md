@@ -430,7 +430,7 @@ To perform a combined Nmap assessment against the local Windows machine using TC
 
 ### Lab Environment
 
-- Operating System: Windows 11
+- Operating System: Windows 10 Pro
 - Scanning Tool: Nmap 7.993
 - Target: 127.0.0.1 (localhost)
 - Scan Type: TCP Connect Scan
