@@ -23,7 +23,7 @@ This project explores advanced Nmap scanning techniques in a controlled local te
 
 | Component | Details |
 |---|---|
-| Operating System | Windows 11 |
+| Operating System | Windows 10 Pro (64-bit) |
 | Terminal | Windows PowerShell 5.1 |
 | Nmap | 7.993 |
 | Wireshark | 4.6.10 |

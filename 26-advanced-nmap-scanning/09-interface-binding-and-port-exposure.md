@@ -6,7 +6,7 @@ To understand how binding a TCP service to different network interfaces affects 
 
 ## Lab Environment
 
-- Operating System: Windows 11
+- Operating System: Windows 10 Pro (64-bit)
 - Scanning Tool: Nmap 7.993
 - Shell: Windows PowerShell 5.1
 - Protocol: TCP
