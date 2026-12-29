@@ -192,3 +192,121 @@ The results also highlighted the privacy implications of DNS metadata and the im
 - TXT record security awareness
 - Network evidence collection
 - Technical documentation and reporting
+
+## 15. Advanced DNS Threat Hunting
+
+### 15.1 Query Pattern Analysis
+
+An additional review of the 17 DNS queries identified the following repeated query counts:
+
+| Queried domain | Query count |
+|---|---:|
+| cloudflare.com | 5 |
+| wikipedia.org | 4 |
+| example.com | 4 |
+| chatgpt.com | 3 |
+| p2p-bom2.discovery.steamserver.net | 1 |
+
+The longest queried name was `p2p-bom2.discovery.steamserver.net`, with 34 characters. The repeated queries were consistent with the deliberate record-type tests and observed background traffic. Repetition alone does not establish malicious activity.
+
+### 15.2 DNS Response Size and Answer Analysis
+
+All 17 DNS responses returned RCODE 0 (NOERROR).
+
+The largest observed response was a Cloudflare TXT response containing 30 answers and measuring 1,190 bytes at the captured frame level. Other responses contained between zero and four answers.
+
+The Steam discovery response contained two answers and measured 126 bytes. ChatGPT responses contained one or two answers.
+
+The larger Cloudflare TXT response may be legitimate. Response size and answer count alone are insufficient to establish DNS tunnelling or malicious activity.
+
+### 15.3 Security Assessment
+
+- No NXDOMAIN or SERVFAIL responses were observed.
+- No clearly suspicious repeated-query pattern was established.
+- No confirmed evidence of DNS tunnelling was identified.
+- No malware attribution can be made from this capture.
+
+### 15.4 Investigation Limitations
+
+This assessment is limited to the available 60-second capture. The observations must not be generalized to network activity outside the capture window.
+
+Further investigation using longer captures, endpoint telemetry, DNS resolver logs, and additional contextual evidence would be required to assess potential DNS-based threats more comprehensively.
+
+Detailed command output and findings are documented in `evidence/advanced-dns-threat-hunting-2026-12-29.txt`.
+
+
+## 15. Advanced DNS Threat Hunting
+
+### 15.1 Query Pattern Analysis
+
+| Queried domain | Query count |
+|---|---:|
+| cloudflare.com | 5 |
+| wikipedia.org | 4 |
+| example.com | 4 |
+| chatgpt.com | 3 |
+| p2p-bom2.discovery.steamserver.net | 1 |
+
+The longest queried name was `p2p-bom2.discovery.steamserver.net` (34 characters). Repeated queries were consistent with deliberate record-type testing and observed background traffic.
+
+### 15.2 DNS Response Analysis
+
+All 17 DNS responses returned RCODE 0 (NOERROR).
+
+The largest response was a Cloudflare TXT response containing 30 answers and measuring 1,190 bytes. Other responses contained zero to four answers.
+
+The Steam discovery response contained two answers and measured 126 bytes. ChatGPT responses contained one or two answers.
+
+### 15.3 Security Assessment
+
+- No NXDOMAIN or SERVFAIL responses were observed.
+- No confirmed DNS tunnelling was identified.
+- No malware attribution can be made from this capture.
+- Response size and query repetition alone do not establish malicious activity.
+
+### 15.4 Investigation Limitations
+
+This assessment is limited to the available 60-second capture. Findings cannot be generalized beyond the capture window.
+
+Further investigation would require longer captures, endpoint telemetry, and DNS resolver logs.
+
+Detailed findings are documented in `evidence/advanced-dns-threat-hunting-2026-12-29.txt`.
+
+
+## 15. Advanced DNS Threat Hunting
+
+### 15.1 Query Pattern Analysis
+
+| Queried domain | Query count |
+|---|---:|
+| cloudflare.com | 5 |
+| wikipedia.org | 4 |
+| example.com | 4 |
+| chatgpt.com | 3 |
+| p2p-bom2.discovery.steamserver.net | 1 |
+
+The longest queried name was `p2p-bom2.discovery.steamserver.net` (34 characters). Repeated queries were consistent with deliberate record-type testing and observed background traffic.
+
+### 15.2 DNS Response Analysis
+
+All 17 DNS responses returned RCODE 0 (NOERROR).
+
+The largest response was a Cloudflare TXT response containing 30 answers and measuring 1,190 bytes. Other responses contained zero to four answers.
+
+The Steam discovery response contained two answers and measured 126 bytes. ChatGPT responses contained one or two answers.
+
+### 15.3 Security Assessment
+
+- No NXDOMAIN or SERVFAIL responses were observed.
+- No confirmed DNS tunnelling was identified.
+- No malware attribution can be made from this capture.
+- Response size and query repetition alone do not establish malicious activity.
+
+### 15.4 Investigation Limitations
+
+This assessment is limited to the available 60-second capture. Findings cannot be generalized beyond the capture window.
+
+Further investigation would require longer captures, endpoint telemetry, and DNS resolver logs.
+
+Detailed findings are documented in `evidence/advanced-dns-threat-hunting-2026-12-29.txt`.
+

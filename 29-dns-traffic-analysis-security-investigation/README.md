@@ -64,3 +64,17 @@ This was a short, controlled educational traffic-analysis exercise. Findings app
 - TShark command-line filtering and extraction
 - Network metadata and privacy awareness
 - Evidence collection and documentation
+
+## Advanced DNS Threat Hunting
+
+Additional analysis examined query repetition, queried-name length, response sizes, answer counts, and DNS response codes.
+
+Key observations:
+- 17 DNS queries and 17 responses were examined.
+- All responses returned NOERROR.
+- The longest queried name was 34 characters.
+- The largest response was a Cloudflare TXT response with 30 answers and a frame length of 1,190 bytes.
+- No confirmed evidence of DNS tunnelling or malicious DNS activity was identified.
+
+Detailed findings and limitations are available in `ANALYSIS-REPORT.md`, Section 15. Supporting output is stored in `evidence/advanced-dns-threat-hunting-2026-12-29.txt`.
+

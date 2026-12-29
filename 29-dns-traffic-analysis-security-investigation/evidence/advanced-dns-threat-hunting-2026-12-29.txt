@@ -1,0 +1,33 @@
+ADVANCED DNS THREAT-HUNTING ANALYSIS
+Date: 2026-12-29
+Capture: dns-traffic-capture.pcapng
+
+QUERY ANALYSIS
+- Total DNS queries: 17
+- Longest queried name: p2p-bom2.discovery.steamserver.net (34 characters)
+- Repeated queries:
+  - cloudflare.com: 5
+  - wikipedia.org: 4
+  - example.com: 4
+  - chatgpt.com: 3
+  - p2p-bom2.discovery.steamserver.net: 1
+
+RESPONSE ANALYSIS
+- Total DNS responses: 17
+- All responses returned RCODE 0 (NOERROR).
+- No NXDOMAIN or SERVFAIL responses observed.
+- Largest response: cloudflare.com TXT, 30 answers, 1,190 bytes (frame 25).
+- Other responses contained 0–4 answers.
+- Steam discovery response: 2 answers, 126 bytes.
+- ChatGPT responses: 1–2 answers.
+
+SECURITY OBSERVATIONS
+- Repeated queries align with deliberate DNS record-type testing and observed background traffic.
+- The Cloudflare TXT response is larger than the other responses but may be legitimate.
+- No clear evidence of DNS tunnelling was established.
+- Query length and response size alone are insufficient to establish malicious activity.
+
+LIMITATIONS
+- Analysis is limited to the available 60-second capture.
+- No DNS tunnelling or malware attribution is confirmed.
+- Findings should not be generalized to activity outside the capture window.
