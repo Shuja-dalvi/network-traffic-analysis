@@ -1,0 +1,46 @@
+TCP HANDSHAKE BASELINE — SYN FLOOD DETECTION LAB
+Date: 2026-12-30
+
+Capture:
+- Interface: Npcap Loopback Adapter
+- Source/Destination: 127.0.0.1
+- TCP service port: 44444
+- Capture window: 20 seconds
+- Test: One controlled localhost TCP connection
+- Capture file: captures/localhost-tcp-test.pcapng
+
+TCP conversation statistics:
+- Conversations: 1
+- Total frames: 7
+- Total bytes: 332
+- Client to server: 3 frames, 144 bytes
+- Server to client: 4 frames, 188 bytes
+- Relative start: 0 seconds
+- Conversation duration: 0.2333 seconds
+
+Handshake observations:
+- Frame 1: Client SYN
+- Frame 2: Server SYN-ACK
+- Frame 3: Client ACK
+- Initial SYN-only packets: 1
+- SYN retransmissions observed: None
+- RST packets observed: 0
+- TCP payload bytes: 0
+
+Connection teardown:
+- FIN flags were observed in frames 4 and 6.
+- The capture contains duplicate/irregular FIN activity; it is not described as a clean, orderly teardown.
+
+Security assessment:
+- This capture demonstrates a normal single-connection TCP handshake baseline.
+- No SYN flood or attack traffic was generated.
+- No evidence of a SYN flood was observed in this limited capture.
+
+Limitations:
+- Localhost-only test with one connection.
+- Short capture and no external network traffic.
+- Does not test production service behavior, connection backlog exhaustion, distributed sources, or mitigation controls.
+- This baseline cannot establish how a real network would behave during a SYN flood.
+
+Safety:
+- Testing was restricted to the local machine and a temporary listener on 127.0.0.1:44444.
