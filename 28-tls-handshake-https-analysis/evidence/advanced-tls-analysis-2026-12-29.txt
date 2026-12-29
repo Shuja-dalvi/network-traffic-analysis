@@ -1,0 +1,61 @@
+﻿LAB 28 - ADVANCED TLS ANALYSIS
+Date: 2026-12-29
+Tool: Wireshark/TShark 4.6.10
+
+1. ALPN ANALYSIS
+24 Client Hello packets contained ALPN offers.
+Advertised protocols:
+- h2 (HTTP/2)
+- http/1.1 (HTTP/1.1)
+
+No server-selected ALPN values were visible.
+In TLS 1.3, ALPN selection is carried in EncryptedExtensions,
+which is encrypted after Server Hello.
+
+2. SUPPORTED GROUPS
+27 Client Hello packets were inspected.
+Standard groups observed:
+- 0x001d: X25519
+- 0x0017: secp256r1
+- 0x0018: secp384r1
+
+0x11ec was also observed in multiple Client Hello messages.
+This identifies X25519MLKEM768, a hybrid post-quantum
+key-exchange group.
+
+GREASE values were present in several Client Hello messages.
+These are intentional compatibility-testing values.
+
+3. SIGNATURE ALGORITHMS
+The following schemes were advertised:
+- 0x0403: ecdsa_secp256r1_sha256
+- 0x0503: ecdsa_secp384r1_sha384
+- 0x0804: rsa_pss_rsae_sha256
+- 0x0805: rsa_pss_rsae_sha384
+- 0x0806: rsa_pss_rsae_sha512
+- 0x0401: rsa_pkcs1_sha256
+- 0x0501: rsa_pkcs1_sha384
+- 0x0601: rsa_pkcs1_sha512
+- 0x0904: ML-DSA-44
+- 0x0905: ML-DSA-65
+- 0x0906: ML-DSA-87
+
+4. SECURITY INTERPRETATION
+The capture demonstrates modern TLS capabilities, including
+TLS 1.3, modern elliptic-curve groups, and advertisement of
+a hybrid post-quantum key-exchange group.
+
+Client-advertised capabilities do not prove server selection
+or successful use of every offered algorithm.
+
+5. LIMITATIONS
+- No TLS session-key decryption was performed.
+- Server-selected ALPN could not be inspected.
+- Negotiated key-exchange group was not independently confirmed.
+- Signature schemes were observed in Client Hello messages.
+- This is a limited traffic observation, not a complete TLS audit.
+
+Source:
+tls-handshake-capture.pcapng
+
+

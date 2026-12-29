@@ -88,3 +88,50 @@ The hierarchy contains nested protocol layers. These figures should not be added
 The practical exercise successfully demonstrated TLS 1.3 handshake analysis, negotiated cipher-suite identification, SNI extraction, encrypted application-data identification, and protocol hierarchy analysis using Wireshark and TShark.
 
 The results are based on observed packet evidence and do not constitute a comprehensive security audit.
+
+## 7. Advanced TLS Client Capability Analysis
+
+Additional inspection was performed on 29 December 2026 using TShark 4.6.10.
+
+### 7.1 ALPN Offers
+
+24 Client Hello packets contained ALPN offers:
+- h2 (HTTP/2)
+- http/1.1 (HTTP/1.1)
+
+The server-selected ALPN protocol was not visible. In TLS 1.3, ALPN selection is carried in the encrypted EncryptedExtensions message.
+
+### 7.2 Supported Groups
+
+27 Client Hello packets were inspected. Advertised groups included:
+- X25519
+- secp256r1
+- secp384r1
+- X25519MLKEM768 (0x11ec), a hybrid post-quantum key-exchange group.
+
+GREASE values were also observed. These are intentional compatibility-testing values.
+
+The presence of X25519MLKEM768 in Client Hello messages does not confirm that the server selected or negotiated it.
+
+### 7.3 Signature Algorithms
+
+Advertised signature schemes included:
+- ECDSA with SHA-256 and SHA-384
+- RSA-PSS with RSAE keys and SHA-256, SHA-384 and SHA-512
+- RSA PKCS#1 with SHA-256, SHA-384 and SHA-512
+- ML-DSA-44 (0x0904)
+- ML-DSA-65 (0x0905)
+- ML-DSA-87 (0x0906)
+
+These values represent client-advertised capabilities, not proof that every scheme was used in an established session.
+
+### 7.4 Limitations
+
+- TLS session decryption was not performed.
+- Server-selected ALPN could not be confirmed.
+- Negotiated key-exchange groups were not independently confirmed.
+- Advertised signature algorithms do not establish actual signature usage.
+- This analysis is a limited passive traffic observation, not a complete TLS security audit.
+
+Additional evidence: `evidence/advanced-tls-analysis-2026-12-29.txt`
+

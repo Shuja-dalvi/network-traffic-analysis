@@ -4,7 +4,7 @@
 Analyze HTTPS traffic and investigate TLS handshake negotiation, TLS versions, cipher suites, Server Name Indication (SNI), and encrypted application data.
 
 ## Environment
-- OS: Windows 11, build 26300 (TShark runtime)
+- OS: Windows 10 Pro, build 26300.10251 (verified 29 December 2026)
 - Wireshark/TShark: 4.6.10
 - Npcap: 1.90
 - Capture interface: Wi-Fi 2
@@ -28,11 +28,18 @@ Analyze HTTPS traffic and investigate TLS handshake negotiation, TLS versions, c
 3. SNI exposed requested hostnames during the observed Client Hello messages.
 4. TLS application-data records were observed, confirming encrypted application traffic.
 5. Both IPv4 and IPv6 traffic were present in the capture.
+6. 24 Client Hello packets advertised ALPN protocols h2 and http/1.1.
+7. X25519, secp256r1, secp384r1 and the hybrid X25519MLKEM768 group were advertised by clients.
+8. Client Hello messages advertised ECDSA, RSA-PSS, RSA PKCS#1 and ML-DSA signature schemes.
+9. GREASE values were observed in TLS extension capabilities.
 
 ## Security Observations
 - HTTPS protects application data through encryption.
 - SNI may expose requested hostnames in conventional TLS handshakes.
 - A packet capture alone does not establish the security of the complete TLS implementation.
+- Client-advertised ALPN protocols, supported groups and signature schemes do not prove server selection or successful negotiation.
+- Server-selected ALPN and negotiated key-exchange groups could not be independently confirmed from this capture.
+- ML-DSA identifiers were observed in advertised signature capabilities.
 
 ## Evidence
 See ANALYSIS-REPORT.md and the local evidence directory.
@@ -49,4 +56,6 @@ This was a 60-second observation of ordinary browser and system HTTPS traffic. I
 - Windows PowerShell
 
 ## Status
-Practical capture and initial TLS analysis completed.
+Practical capture, initial TLS analysis and advanced TLS Client Hello capability analysis completed.
+
+
